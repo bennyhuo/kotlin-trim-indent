@@ -15,14 +15,29 @@ dependencies {
     compileOnly("com.google.auto.service:auto-service-annotations:1.0.1")
 
     testImplementation(kotlin("test-junit"))
-    testImplementation("com.bennyhuo.kotlin:kotlin-compile-testing-extensions:2.4.0-1.3.2")
+    testImplementation("com.bennyhuo.kotlin:kotlin-compile-testing-extensions:2.5.0-1.3.2")
 }
 
 kotlin {
+    jvmToolchain(17)
     compilerOptions {
         freeCompilerArgs.add("-opt-in=kotlin.RequiresOptIn")
         jvmTarget.set(JvmTarget.JVM_1_8)
     }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(8)
+}
+
+tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>("compileTestKotlin") {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+    }
+}
+
+tasks.named<JavaCompile>("compileTestJava") {
+    options.release.set(17)
 }
 
 buildConfig {
