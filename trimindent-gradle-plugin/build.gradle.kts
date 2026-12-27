@@ -9,6 +9,8 @@ plugins {
 dependencies {
     implementation(kotlin("gradle-plugin-api"))
     implementation(kotlin("stdlib"))
+
+    testImplementation(kotlin("test-junit"))
 }
 
 buildConfig {
